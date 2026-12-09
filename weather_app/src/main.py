@@ -1,5 +1,7 @@
 """個別課題2：気象庁APIを使った天気予報アプリ（Flet）"""
 
+from __future__ import annotations
+
 import flet as ft
 
 import jma
@@ -22,9 +24,10 @@ def forecast_card(day: jma.DailyForecast) -> ft.Card:
     pop = f"降水確率 {day.pop}%" if day.pop else ""
     return ft.Card(
         elevation=2,
-        bgcolor=ft.Colors.WHITE,
         content=ft.Container(
             padding=12,
+            bgcolor=ft.Colors.WHITE,
+            border_radius=12,
             content=ft.Column(
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 alignment=ft.MainAxisAlignment.CENTER,
@@ -75,7 +78,7 @@ def main(page: ft.Page):
         forecast_view.controls = [ft.Text(msg, color=color)]
         page.update()
 
-    def on_office_click(e: ft.Event):
+    def on_office_click(e):
         office: jma.Office = e.control.data
         title_text.value = f"{office.name}の天気予報"
         forecast_view.controls = [ft.ProgressRing()]
@@ -132,13 +135,13 @@ def main(page: ft.Page):
         region_list.controls.append(
             ft.ExpansionTile(
                 title=ft.Text(region.name, color=ft.Colors.WHITE),
-                subtitle=ft.Text(region.code, color=ft.Colors.WHITE_70, size=12),
+                subtitle=ft.Text(region.code, color=ft.Colors.GREY_300, size=12),
                 icon_color=ft.Colors.WHITE,
                 collapsed_icon_color=ft.Colors.WHITE,
                 controls=[
                     ft.ListTile(
                         title=ft.Text(office.name, color=ft.Colors.WHITE),
-                        subtitle=ft.Text(office.code, color=ft.Colors.WHITE_70, size=12),
+                        subtitle=ft.Text(office.code, color=ft.Colors.GREY_300, size=12),
                         data=office,
                         on_click=on_office_click,
                     )
@@ -150,4 +153,6 @@ def main(page: ft.Page):
 
 
 if __name__ == "__main__":
-    ft.run(main, assets_dir=str(jma.ASSETS_DIR))
+    # Flet 1.x は ft.run、それより前のバージョンは ft.app
+    run = getattr(ft, "run", None) or ft.app
+    run(main, assets_dir=str(jma.ASSETS_DIR))
