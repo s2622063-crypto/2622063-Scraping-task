@@ -57,6 +57,7 @@ def main(page: ft.Page):
     page.window.width = 1100
     page.window.height = 760
     page.padding = 0
+    page.theme_mode = ft.ThemeMode.LIGHT  # Macのダークモードでも文字が見えるように
     page.bgcolor = ft.Colors.BLUE_GREY_100
 
     page.appbar = ft.AppBar(
